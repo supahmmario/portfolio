@@ -27,17 +27,4 @@
     return;
   }
 
-  const hero = document.getElementById("hero");
-  if (!hero) return;
-  // Home: these screens don't scroll natively, so plain GSAP follows the current cover.
-  const hint = make("div", "hint", hero);
-  hint.textContent = "See my work →";
-  hint.onclick = () => move(1);
-  if (!still) gsap.to(hint, {x: 8, duration: .8, repeat: -1, yoyo: true, ease: "sine.inOut"});
-  const ruler = make("div", "ruler", document.getElementById("work"));
-  const ticks = Array.from({length: (albums.length - 1) * 4 + 1}, () => make("i", "", ruler));
-  const update = () => ticks.forEach((t, i) => t.classList.toggle("on", i === current * 4));
-  const original = go;
-  go = n => { original(n); update(); };
-  update();
 })();

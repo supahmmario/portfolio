@@ -2,143 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="theme.js"></script>
 <title>Portfolio player</title>
 <meta name="claude:search" content="A 16:9 black music-player-style portfolio with a cover browser. Scroll, swipe or use arrow keys, then open a cover to see its project page.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="rows"></div><footer><span>Portfolio</span><span>Selected work</span><span>2026</span></footer></div>
+<script src="projects.js"></script>
 <script src="intro.js"></script>
 <main id="screen" tabindex="0">
 <header><span id="who"><time id="clock"></time><span id="owner">Your Name</span></span><span id="status"><span id="place"></span></span></header>
-<div id="stage"><div id="track">
+<div id="stage">
 <section id="hero">
-<h1>Hi, my name is <span class="name" tabindex="0">Your Name<a class="connect" href="mailto:you@example.com">Let’s connect ↗</a></span>!
-Outside of work you’ll probably find me exploring new places, hunting for records <span class="tile"></span> or cooking something good <span class="dot"></span>.</h1>
-<p class="tags"><span>Your city</span><span>Your school</span><span>Your focus</span></p>
-<p class="about">I’m interested in how things work and how people use them, and in helping them <b>think</b>, <b>decide</b> and <b>act</b> more easily.</p>
+<p class="hello">Hello I’m <span class="name" tabindex="0">Your Name<a class="connect" href="mailto:you@example.com">Let’s connect ↗</a></span></p>
+<h1>I design things that<br><em>feel</em> simple, even<br>when they’re not.</h1>
+<p class="about">Working across <b>UI/UX design</b>, <b>advertising</b><br>and <b>data</b>.</p>
 </section>
 <section id="work">
+<div id="info" aria-live="polite"><h2></h2><p></p></div>
+<div id="shelf">
+<div id="backdrop" aria-hidden="true"></div>
 <div id="flow"></div>
-<footer aria-live="polite"><p><strong id="title"></strong></p><p id="artist"></p></footer>
+<div id="dots" aria-hidden="true"></div>
+</div>
 </section>
-</div></div>
-<a class="credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+</div>
 </main>
 <script src="common.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script>
-// Edit this list to add your projects. Add image: "cover.jpg" for real art.
-// show: true displays a project, show: false hides it. id picks its page (project-1.html and so on).
-const projects = [
-  {id: 1,  show: true,  title: "Project 1"},
-  {id: 2,  show: true,  title: "Project 2"},
-  {id: 3,  show: true,  title: "Project 3"},
-  {id: 4,  show: true,  title: "Project 4"},
-  {id: 5,  show: true,  title: "Project 5"},
-  {id: 6,  show: false, title: "Project 6"},
-  {id: 7,  show: false, title: "Project 7"},
-  {id: 8,  show: false, title: "Project 8"},
-  {id: 9,  show: false, title: "Project 9"},
-  {id: 10, show: false, title: "Project 10"},
-  {id: 11, show: false, title: "Project 11"},
-  {id: 12, show: false, title: "Project 12"}
-];
-const albums = projects.filter(p => p.show).map(p => ({subtitle: "Description goes here", image: "", ...p}));
-
-const flow = document.getElementById("flow");
-let current = 0;
-
-const covers = albums.map((a, i) => {
-  const el = document.createElement("button");
-  el.className = "cover";
-  el.tabIndex = -1;
-  el.setAttribute("aria-label", a.title);
-  el.style.setProperty("--h", (i * 47) % 360);
-  if (a.image) el.style.background = `url("${a.image}") center/cover`;
-  el.onclick = () => atHero ? showHero(false) : i === current ? openPage() : go(i);
-  flow.append(el);
-  return el;
-});
-
-function go(n) {
-  current = Math.max(0, Math.min(albums.length - 1, n));
-  covers.forEach((el, i) => {
-    const d = i - current, s = Math.sign(d);
-    const x = d ? s * (24 + (Math.abs(d) - 1) * 8) : 0;
-    el.style.transform = `translate3d(calc(var(--w, 1cqw) * ${x} * var(--k, 1)),0,calc(var(--w, 1cqw) * ${d ? -12 : 6} * var(--k, 1))) rotateY(${-s * 62}deg)`;
-    el.style.zIndex = 100 - Math.abs(d);
-  });
-  document.getElementById("title").textContent = albums[current].title;
-  document.getElementById("artist").textContent = albums[current].subtitle;
-}
-
-function openPage() { location.href = `project-${albums[current].id}.html`; }
-
-const screenEl = document.getElementById("screen");
-let atHero = true, lock = 0;
-function showHero(on) {
-  atHero = on;
-  document.getElementById("hero").inert = !on;
-  screenEl.classList.toggle("at-hero", on);
-  lock = Date.now() + 400;
-  if (on) history.replaceState(null, "", location.pathname);
-}
-// Rubber-band past either end, then spring back.
-function bump(el, step) {
-  if (el.getAnimations().some(a => a.id === "bump") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const spring = getComputedStyle(document.documentElement).getPropertyValue("--spring").trim();
-  const pull = `${-step * screenEl.clientWidth * .03}px`;
-  const frames = [{translate: "0px", easing: "ease-out"}, {translate: pull, offset: .2}, {translate: "0px"}];
-  const animation = el.animate(frames, {duration: 600, id: "bump"});
-  if (CSS.supports("animation-timing-function", spring)) animation.effect.setKeyframes([frames[0], {...frames[1], easing: spring}, frames[2]]);
-}
-function move(step) {
-  if (atHero) { if (step > 0) showHero(false); else bump(document.getElementById("hero"), step); }
-  else if (step < 0 && current === 0) showHero(true);
-  else if (step > 0 && current === albums.length - 1) bump(flow, step);
-  else go(current + step);
-}
-
-addEventListener("keydown", e => {
-  if (e.key === "Enter" || e.key === " ") {
-    if (e.target.closest("a")) return;
-    e.preventDefault(); atHero ? move(1) : openPage(); return;
-  }
-  const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key];
-  if (step) { e.preventDefault(); move(step); }
-});
-
-let wheel = 0;
-addEventListener("wheel", e => {
-  e.preventDefault();
-  if (Date.now() < lock) return;
-  const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-  wheel += sideways ? e.deltaX : e.deltaY;
-  if (Math.abs(wheel) >= 40) { move(Math.sign(wheel)); wheel = 0; }
-}, {passive: false});
-
-let start = null;
-addEventListener("pointerdown", e => start = {x: e.clientX, y: e.clientY});
-addEventListener("pointermove", e => {
-  if (!start) return;
-  if (Date.now() < lock) return;
-  const dx = start.x - e.clientX, dy = start.y - e.clientY;
-  const d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
-  if (Math.abs(d) < 40) return;
-  move(Math.sign(d));
-  start = {x: e.clientX, y: e.clientY};
-});
-addEventListener("pointerup", () => start = null);
-addEventListener("pointercancel", () => start = null);
-
-go(albums.findIndex(a => a.id === Number(location.hash.slice(1))));
-showHero(!location.hash);
-lock = 0;
-document.getElementById("screen").focus({preventScroll: true});
-</script>
-<script src="scroll.js"></script>
+<script src="app.js"></script>
+<script src="hero.js"></script>
+<script src="resume.js"></script>
+<script src="cursor.js"></script>
 </body>
 </html>
