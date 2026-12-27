@@ -3,7 +3,7 @@
 :root[data-mode="dark"]{color-scheme:dark;--bg:#16140f;--ink:#f3ecdb;--muted:#a59d8b;--line:rgba(243,236,219,.14);--card:#262219;--accent:#ff8a5c}
 *{box-sizing:inherit;margin:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);overflow:hidden;touch-action:none;font:var(--body)/24px Inter,system-ui,sans-serif;container-type:size;transition:background .3s,color .3s}
+body{background:var(--bg);color:var(--ink);overflow:hidden;touch-action:none;font:var(--body)/24px Akt,system-ui,sans-serif;container-type:size;transition:background .3s,color .3s}
 [hidden]{display:none!important}
 :focus-visible{outline:4px solid var(--accent);outline-offset:4px}
 #screen:focus,#page:focus,#back:focus:not(:focus-visible){outline:none}
@@ -73,9 +73,9 @@ header{flex:none;display:flex;justify-content:space-between;align-items:center;g
 #hero{align-items:center;justify-content:flex-start;text-align:center;gap:24px;padding:8vh 24px 0;overflow:hidden}
 .hello{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted)}
 .hello .face{width:40px;height:40px;background:var(--accent) center/cover}
-#hero h1{font:400 62.83px/64px "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+#hero h1{font:400 62.83px/64px Akt,system-ui,sans-serif;letter-spacing:-.01em}
 #rain{position:absolute;inset:0;pointer-events:none}
-#rain span{position:absolute;left:0;top:0;white-space:nowrap;padding:8px 24px;border-radius:48px;font:500 var(--body)/28px ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;color:#1e1a13}
+#rain span{position:absolute;left:0;top:0;white-space:nowrap;padding:8px 24px;border-radius:48px;font:500 var(--body)/28px Akt,system-ui,sans-serif;text-transform:uppercase;color:#1e1a13}
 .sec{color:var(--muted);font-weight:400}
 #clock{font-variant-numeric:tabular-nums}
 @media (max-width:600px){
@@ -113,3 +113,8 @@ header{flex:none;display:flex;justify-content:space-between;align-items:center;g
 }
 .doc{width:16px;height:16px;margin-right:4px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 #sheet h1 .doc{width:32px;height:32px;margin-right:12px;vertical-align:-4px}
+/* Greeting: name centred on its own line, block sitting slightly above the middle */
+#hero{justify-content:center;padding:0 24px 12vh}
+.hello{flex-direction:column;gap:4px}
+.hello .name{border:0;color:var(--ink);font-size:var(--head);line-height:32px;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:8px}
+.hello .connect{left:50%;translate:-50% 0}
